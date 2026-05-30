@@ -1,0 +1,398 @@
+# 📊 OPO BUILD PROGRESS TRACKER
+**Mission:** Build a fully functional 13-module growth operations dashboard  
+**Strategy:** FSD architecture + mock data (Phase 1-3) → FastAPI backend integration (Phase 4)  
+**Last Updated:** 2026-05-30  
+
+---
+
+## 🎯 OVERALL PROGRESS
+
+| Phase | Name | Status | Modules | Tasks | Completed | % Done |
+|-------|------|--------|---------|-------|-----------|--------|
+| 0 | **SETUP** | ✅ DONE | — | 5 | 5 | **100%** |
+| 1 | Foundation | ⏳ TODO | — | 5 | 0 | **0%** |
+| 2 | Navigation | ⏳ TODO | — | 4 | 0 | **0%** |
+| 3 | Core Modules (5) | ⏳ TODO | 5 | 25 | 0 | **0%** |
+| 4 | Secondary Modules (5) | ⏳ TODO | 5 | 25 | 0 | **0%** |
+| 5 | Tertiary Modules (3) | ⏳ TODO | 3 | 15 | 0 | **0%** |
+| 6 | Polish | ⏳ TODO | — | 10 | 0 | **0%** |
+| **TOTAL** | — | **0%** | **13** | **84** | **5** | **6%** |
+
+---
+
+## ✅ COMPLETED TASKS
+
+### Phase 0: Setup & Infrastructure ✅ (100% - 5/5)
+- [x] **0.1** Create FSD folder structure (shared/, entities/, features/, widgets/, pages/, data/)
+- [x] **0.2** Create entities/index.ts with all data type definitions
+- [x] **0.3** Create comprehensive mock data in src/data/mockData.ts
+- [x] **0.4** Create API_SPECIFICATION.md with full backend contract (Phase 4 reference)
+- [x] **0.5** Create FSD_ARCHITECTURE.md with coding guidelines and patterns
+
+**Status:** Ready for Phase 1
+
+---
+
+## 📋 PHASE 1: FOUNDATION & INFRASTRUCTURE
+**Goal:** Verify build system works, all components available, design tokens loaded  
+**Est. Time:** 1-2 hours  
+**Status:** ⏳ NOT STARTED
+
+- [ ] **1.1** Verify pnpm dependencies installed (`pnpm install`)
+  - Check: No errors in terminal
+  - Check: node_modules/ exists with all packages
+  
+- [ ] **1.2** Test Vite dev server runs without errors (`pnpm dev`)
+  - Check: Server starts on localhost:5173
+  - Check: No TypeScript errors in console
+  - Check: No CSS/Tailwind errors
+  
+- [ ] **1.3** Audit theme.css — confirm all CSS tokens loaded
+  - Check: Colors render correctly (indigo-600, gray-50, etc.)
+  - Check: All semantic color tokens available
+  - Check: No font loading errors (Plus Jakarta Sans)
+  
+- [ ] **1.4** Test sample UI components import and render
+  - Test: Button, Card, Badge, Tabs, Dialog components
+  - Check: Radix UI properly installed
+  - Check: Shadcn components work
+  
+- [ ] **1.5** Create @/shared/utils/index.ts with helper exports
+  - Export common utilities: formatDate, formatCurrency, cn()
+  - Create: @/shared/hooks/useApi.ts (stub for Phase 4)
+
+**Completion Criteria:** ✅ Dev server runs, no console errors, components render
+
+---
+
+## 📋 PHASE 2: CORE NAVIGATION & SHELL (MVP Backbone)
+**Goal:** Build navigation shell so all 13 modules are accessible  
+**Est. Time:** 2-3 hours  
+**Status:** ⏳ NOT STARTED
+
+- [ ] **2.1** Complete Sidebar.tsx component
+  - Display all 13 module links (CampaignManager, ContentBank, etc.)
+  - Highlight activeModule in indigo
+  - Show unread notification badge
+  - Folder icon with module name
+  
+- [ ] **2.2** Implement module routing in App.tsx
+  - Each module click sets activeModule state
+  - Smooth switching between modules
+  - Preserve scroll position (optional)
+  
+- [ ] **2.3** Update CommandCenter to show as "Dashboard" landing page
+  - Welcome message
+  - Quick stat cards (6 KPI cards)
+  - Activity feed (recent events)
+  - Compliance status widget
+  
+- [ ] **2.4** Build NotificationCenter badge system
+  - Display unread count in Sidebar
+  - Click to open Notifications module
+  - Badge styling (red bg, white text)
+  
+- [ ] **2.5** Test complete navigation flow
+  - Click through all 13 modules in Sidebar
+  - Verify each module renders without error
+  - Verify state persists correctly
+
+**Completion Criteria:** ✅ Smooth module switching, all 13 modules accessible, no broken links
+
+---
+
+## 📋 PHASE 3: CORE MODULES (Priority 1-5)
+**Goal:** Build 5 core modules with full CRUD and data flows  
+**Est. Time:** 5-7 hours  
+**Status:** ⏳ NOT STARTED
+
+### 3.1 Command Center (Dashboard)
+- [ ] **3.1.1** KPI cards (6 metrics with trend arrows)
+- [ ] **3.1.2** Activity feed (last 5 actions)
+- [ ] **3.1.3** Compliance status widget (OJK/PSE)
+- [ ] **3.1.4** Quick action buttons (New Campaign, New Content, etc.)
+- [ ] **3.1.5** Growth metrics chart (Recharts line chart)
+
+### 3.2 Campaign Manager
+- [ ] **3.2.1** Campaign list table (name, status, budget, ROI)
+- [ ] **3.2.2** Status badges (active, draft, completed, paused)
+- [ ] **3.2.3** "New Campaign" dialog with form
+- [ ] **3.2.4** Campaign detail view (drill-down)
+- [ ] **3.2.5** Bulk actions (archive, delete)
+
+### 3.3 Content Calendar
+- [ ] **3.3.1** React Calendar component integration
+- [ ] **3.3.2** Content event cards on calendar dates
+- [ ] **3.3.3** "Add Content" modal for scheduling
+- [ ] **3.3.4** Drag-drop to reschedule (react-dnd)
+- [ ] **3.3.5** Month/Week/Day view toggle
+
+### 3.4 Channel Monitor
+- [ ] **3.4.1** Platform card layout (TikTok, Threads, Reddit, Email, Telegram)
+- [ ] **3.4.2** Performance metrics per platform (followers, engagement, conversions)
+- [ ] **3.4.3** Comparison chart across platforms
+- [ ] **3.4.4** Platform drill-down detail view
+- [ ] **3.4.5** "Sync Data" button for manual refresh
+
+### 3.5 Experiment Log
+- [ ] **3.5.1** Experiments table (name, hypothesis, platform, status, result)
+- [ ] **3.5.2** "Start Experiment" wizard form
+- [ ] **3.5.3** Results input form (control vs variant metrics)
+- [ ] **3.5.4** Experiment detail view with winner badge
+- [ ] **3.5.5** Filter by status (running, completed, paused)
+
+**Completion Criteria:** ✅ All 5 modules fully functional, mock data displays correctly, CRUD operations work
+
+---
+
+## 📋 PHASE 4: SECONDARY MODULES (Priority 6-10)
+**Goal:** Build 5 secondary modules  
+**Est. Time:** 5-7 hours  
+**Status:** ⏳ NOT STARTED
+
+### 3.6 Content Bank
+- [ ] **3.6.1** Content grid/list view with thumbnails
+- [ ] **3.6.2** Content card with preview
+- [ ] **3.6.3** Tag/category filtering
+- [ ] **3.6.4** Search functionality
+- [ ] **3.6.5** Content detail modal with full metadata
+
+### 3.7 Content Generator
+- [ ] **3.7.1** Prompt input form
+- [ ] **3.7.2** Content preview panel (shows generated output)
+- [ ] **3.7.3** Tone/style selector (professional, casual, friendly, etc.)
+- [ ] **3.7.4** Platform selector (TikTok, Threads, Reddit optimized)
+- [ ] **3.7.5** Copy/Save buttons
+
+### 3.8 Community Listening
+- [ ] **3.8.1** Sentiment dashboard cards (positive/negative/neutral counts)
+- [ ] **3.8.2** Mention timeline (feed of real mentions)
+- [ ] **3.8.3** Keyword/topic filtering
+- [ ] **3.8.4** Sentiment gauge visualization
+- [ ] **3.8.5** Engagement metrics chart
+
+### 3.9 Competitor Intelligence
+- [ ] **3.9.1** Competitor comparison table
+- [ ] **3.9.2** Competitor profile cards (logo, platforms, stats)
+- [ ] **3.9.3** Metrics benchmarking chart
+- [ ] **3.9.4** Competitor profile drill-down
+- [ ] **3.9.5** Trend analysis view
+
+### 3.10 Growth Phase Tracker
+- [ ] **3.10.1** Phase timeline visualization (4 phases)
+- [ ] **3.10.2** Milestone checklist per phase
+- [ ] **3.10.3** Phase transition form
+- [ ] **3.10.4** Progress percentage display
+- [ ] **3.10.5** Historical phase data view
+
+**Completion Criteria:** ✅ All 10 modules functional
+
+---
+
+## 📋 PHASE 5: TERTIARY MODULES (Priority 11-13)
+**Goal:** Build final 3 modules  
+**Est. Time:** 3-4 hours  
+**Status:** ⏳ NOT STARTED
+
+### 3.11 Referral Tracker
+- [ ] **3.11.1** Referral metrics cards (total referrals, rewards)
+- [ ] **3.11.2** Referrer/referee list table
+- [ ] **3.11.3** "Create Referral" form
+- [ ] **3.11.4** Ketua Arisan section (leaders list)
+- [ ] **3.11.5** Commission tracking display
+
+### 3.12 AI Agent Hub
+- [ ] **3.12.1** Agent list with status (idle, running, error)
+- [ ] **3.12.2** Agent configuration form
+- [ ] **3.12.3** "Run Agent" button
+- [ ] **3.12.4** Agent logs viewer (execution history)
+- [ ] **3.12.5** Enable/disable toggle per agent
+
+### 3.13 Notifications
+- [ ] **3.13.1** Full notification list view
+- [ ] **3.13.2** Notification detail view
+- [ ] **3.13.3** Filter by type/read status
+- [ ] **3.13.4** Mark as read/archive actions
+- [ ] **3.13.5** Notification preferences panel
+
+**Completion Criteria:** ✅ All 13 modules complete
+
+---
+
+## 📋 PHASE 6: POLISH & INTEGRATION
+**Goal:** Production-ready codebase  
+**Est. Time:** 4-6 hours  
+**Status:** ⏳ NOT STARTED
+
+- [ ] **6.1** Add error boundaries around each module
+  - Graceful error handling, error fallback UI
+  
+- [ ] **6.2** Add loading skeletons for all data fetches
+  - Skeleton screens for list views, cards, tables
+  
+- [ ] **6.3** Sonner toast notifications integration
+  - Success/error/warning toast messages
+  - Toast on form submit, delete actions, etc.
+  
+- [ ] **6.4** localStorage for user preferences
+  - Theme preference (light/dark)
+  - Module open/close state
+  - Notification preferences
+  
+- [ ] **6.5** Responsive design audit
+  - Mobile layout (< 768px)
+  - Tablet layout (768px - 1024px)
+  - Desktop (> 1024px)
+  
+- [ ] **6.6** Dark mode implementation
+  - Toggle button in header
+  - CSS variable overrides
+  - Persisted preference
+  
+- [ ] **6.7** Performance optimization
+  - Code splitting by module
+  - Lazy loading components
+  - Image optimization
+  
+- [ ] **6.8** Accessibility audit (a11y)
+  - ARIA labels
+  - Keyboard navigation
+  - Color contrast
+  
+- [ ] **6.9** Final visual polish
+  - Animation refinements
+  - Micro-interactions
+  - Visual consistency
+  
+- [ ] **6.10** Setup E2E testing (optional)
+  - Playwright or Cypress
+  - Critical user journeys
+
+**Completion Criteria:** ✅ Production-ready, fully responsive, accessible
+
+---
+
+## 🔄 PHASE 7: BACKEND INTEGRATION (PARALLEL)
+**Goal:** Swap mock data for real API  
+**Status:** ⏳ BLOCKED (depends on Phase 5 completion)
+**Reference:** See `API_SPECIFICATION.md`
+
+This phase can start in parallel with Phase 3-5 if backend team is ready:
+
+- [ ] **7.1** Setup FastAPI backend skeleton
+  - Create /api directory with main.py
+  - Setup Supabase connection
+  - Basic auth endpoints
+  
+- [ ] **7.2** Implement campaign endpoints (/api/campaigns)
+  - GET /campaigns (list)
+  - POST /campaigns (create)
+  - PATCH /campaigns/{id} (update)
+  - DELETE /campaigns/{id} (delete)
+  
+- [ ] **7.3** Implement all module endpoints
+  - Follow API_SPECIFICATION.md structure
+  - One endpoint set per module
+  
+- [ ] **7.4** Update frontend hooks to use API
+  - Swap mockData imports with api.* calls
+  - Update useCampaigns, useContent, etc.
+  - No component changes needed!
+  
+- [ ] **7.5** Setup Supabase Realtime for live updates
+  - Notification subscriptions
+  - Data sync triggers
+  
+- [ ] **7.6** Integrate Claude Sonnet for AI agents
+  - Agent execution endpoints
+  - Response handling
+
+---
+
+## 📁 FILE CHECKLIST
+
+### Created in Phase 0 (Setup)
+- [x] `src/entities/index.ts` — All data types
+- [x] `src/data/mockData.ts` — Comprehensive mock data
+- [x] `API_SPECIFICATION.md` — Backend contract for Phase 7
+- [x] `FSD_ARCHITECTURE.md` — Coding patterns & guidelines
+- [x] Folder structure: `shared/`, `features/`, `widgets/`, `pages/`, `data/`
+
+### To Create in Phase 1
+- [ ] `src/shared/utils/index.ts` — Helper function exports
+- [ ] `src/shared/hooks/useApi.ts` — API hook (stub)
+- [ ] `src/shared/utils/formatting.ts` — formatDate, formatCurrency, etc.
+
+### To Create in Phase 2
+- [ ] Update `src/app/components/Sidebar.tsx`
+- [ ] Update `src/app/App.tsx` with routing logic
+- [ ] Create `src/widgets/PageHeader.tsx`
+
+### To Create in Phase 3-5
+- [ ] 13 feature folders in `src/features/`
+- [ ] Each feature: `ui/`, `hooks/`, `lib/`, `index.ts`
+- [ ] Example: `features/campaign-manager/`
+
+### To Create in Phase 7
+- [ ] Backend repo (separate, FastAPI)
+- [ ] `src/shared/utils/api.ts` — API client
+- [ ] `.env.local` — API base URL
+
+---
+
+## 🚀 QUICK START
+
+### To Start Phase 1:
+```bash
+# Terminal 1: Start dev server
+cd /Users/mac/Fleap/Opo/OPO\ FMake
+pnpm install
+pnpm dev
+
+# Terminal 2: Check TypeScript errors
+pnpm tsc --noEmit
+```
+
+### To View Progress:
+- Check this file for latest status
+- Update tasks as they complete (mark with [x])
+- Estimated time per phase is baseline — actual may vary
+
+### To Report Issues:
+- TypeScript errors → Fix in source file
+- Build errors → Check vite.config.ts or package.json
+- Design system issues → Reference design.md
+
+---
+
+## 📊 BURNDOWN ESTIMATE
+
+| Phase | Tasks | Est. Hours | Cumulative |
+|-------|-------|-----------|-----------|
+| Setup | 5 | 1 | 1h ✅ |
+| 1. Foundation | 5 | 1-2 | 2-3h |
+| 2. Navigation | 4 | 2-3 | 4-6h |
+| 3. Core (5) | 25 | 5-7 | 9-13h |
+| 4. Secondary (5) | 25 | 5-7 | 14-20h |
+| 5. Tertiary (3) | 15 | 3-4 | 17-24h |
+| 6. Polish | 10 | 4-6 | 21-30h |
+| **TOTAL** | **84** | **21-30h** | — |
+
+**Realistic timeline:** 2-3 business days for full system (working 8h/day)
+
+---
+
+## 💡 KEY REMINDERS
+
+✅ Use mock data for Phases 1-5 — don't wait for backend  
+✅ Follow FSD architecture patterns (see FSD_ARCHITECTURE.md)  
+✅ Each module should be independently testable  
+✅ Test navigation after completing each phase  
+✅ Phase 7 backend can start in parallel  
+✅ API contracts are ready (see API_SPECIFICATION.md)  
+✅ Commit progress to git after each phase  
+
+---
+
+**Last Updated:** 2026-05-30 (Initial Creation)  
+**Next Review:** After Phase 1 completion
